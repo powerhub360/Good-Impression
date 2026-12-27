@@ -1,0 +1,1256 @@
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Good Impressions Printing Co. — Mount Vernon, OH</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            paper: '#FAF9F6',
+            paperWarm: '#F2EFE9',
+            ink: '#1A1A1A',
+            inkMuted: '#52524E',
+            cmykC: '#00AEEF',
+            cmykM: '#EC008C',
+            cmykY: '#FFF200',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .paper-texture {
+      background-color: #FAF9F6;
+      background-image: radial-gradient(rgba(26, 26, 26, 0.035) 1px, transparent 0);
+      background-size: 16px 16px;
+    }
+    .fluid-hero-title {
+      font-size: clamp(1.75rem, 4.2vw, 3.25rem);
+      line-height: 1.08;
+    }
+    .fluid-section-title {
+      font-size: clamp(1.25rem, 2.5vw, 2rem);
+      line-height: 1.18;
+    }
+    .fluid-pin-label {
+      font-size: clamp(0.75rem, 1.4vw, 0.875rem);
+    }
+    .fluid-cta-text {
+      font-size: clamp(0.875rem, 1.3vw, 1rem);
+    }
+    .quote-sheet {
+      transform: translateY(100%);
+      transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .quote-sheet.is-open {
+      transform: translateY(0);
+    }
+    .nav-drawer {
+      transform: translateX(100%);
+      transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nav-drawer.is-open {
+      transform: translateX(0);
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body class="bg-paper paper-texture text-ink font-sans antialiased overflow-x-hidden selection:bg-cmykY selection:text-ink">
+
+  <div id="app-shell" class="min-h-screen w-full flex flex-col">
+
+    <!-- Top CMYK Registration Hairline -->
+    <div class="w-full h-1.5 flex shrink-0">
+      <div class="w-1/4 bg-cmykC"></div>
+      <div class="w-1/4 bg-cmykM"></div>
+      <div class="w-1/4 bg-cmykY"></div>
+      <div class="w-1/4 bg-ink"></div>
+    </div>
+
+    <!-- 1. Sticky Top Header -->
+    <header class="sticky top-0 z-30 bg-paper/95 backdrop-blur-md border-b border-stone-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 lg:py-4 flex items-center justify-between gap-4 min-w-0">
+        <a href="#top" class="flex items-center gap-2.5 sm:gap-3 min-w-0 group focus:outline-none">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white shadow-sm border border-stone-200/80 flex items-center justify-center shrink-0">
+            <svg width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <polygon points="16,3 27,9.5 22,12.5 16,9" fill="#FFF200" />
+              <polygon points="27,9.5 27,22.5 22,19.5 22,12.5" fill="#00AEEF" />
+              <polygon points="27,22.5 16,29 16,23 22,19.5" fill="#EC008C" />
+              <polygon points="16,29 5,22.5 10,19.5 16,23" fill="#1A1A1A" />
+              <polygon points="5,22.5 5,9.5 10,12.5 10,19.5" fill="#00AEEF" opacity="0.85" />
+              <polygon points="5,9.5 16,3 16,9 10,12.5" fill="#EC008C" opacity="0.85" />
+            </svg>
+          </div>
+          <div class="leading-tight min-w-0">
+            <span class="block font-extrabold text-[15px] sm:text-base lg:text-lg tracking-tight text-ink truncate">Good Impressions</span>
+            <span class="block text-[10px] sm:text-[11px] font-medium text-inkMuted tracking-wide uppercase truncate">Printing Co. • Mt. Vernon</span>
+          </div>
+        </a>
+
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-7 text-sm font-semibold text-inkMuted">
+          <a href="#services" class="hover:text-ink transition">Services</a>
+          <a href="#why-local" class="hover:text-ink transition">Why Local</a>
+          <a href="#carlson-craft" onclick="setTimeout(() => openServiceModal('invitations'), 120)" class="hover:text-ink transition">Wedding &amp; Carlson Craft</a>
+          <a href="#visit" class="hover:text-ink transition">Visit &amp; Hours</a>
+        </nav>
+
+        <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          <a href="tel:7403924327" onclick="showToast('Dialing Good Impressions: 740-392-4327')" class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white border border-stone-200 text-xs font-semibold text-ink hover:bg-stone-50 transition whitespace-nowrap">
+            <svg class="w-3.5 h-3.5 text-cmykC" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+            </svg>
+            <span>740-392-4327</span>
+          </a>
+
+          <button type="button" onclick="openQuoteDrawer()" class="hidden min-[360px]:inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-full bg-ink text-white text-xs sm:text-sm font-semibold whitespace-nowrap hover:bg-stone-800 active:scale-95 transition">
+            <span>Request a Quote</span>
+          </button>
+
+          <button id="menu-open-btn" type="button" onclick="toggleNavDrawer(true)" aria-label="Open Navigation Menu" class="lg:hidden p-2.5 rounded-xl bg-white border border-stone-200/90 text-ink shadow-xs hover:bg-stone-50 active:scale-95 transition shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="top" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 lg:pt-12 pb-16 space-y-10 sm:space-y-14 lg:space-y-16 min-w-0">
+
+      <!-- 2. Hero Section -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center min-w-0">
+        <div class="lg:col-span-7 space-y-4 sm:space-y-5 min-w-0">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-stone-200/90 shadow-2xs max-w-full">
+            <span class="flex h-2 w-2 rounded-full bg-cmykM shrink-0"></span>
+            <span class="text-xs font-semibold text-inkMuted truncate">Serving Knox County &amp; Central Ohio</span>
+          </div>
+
+          <div class="space-y-3">
+            <h1 class="fluid-hero-title font-extrabold tracking-tight text-ink break-words">
+              Professional Printing with a Personal Touch
+            </h1>
+            <p class="text-[15px] sm:text-base lg:text-lg leading-relaxed text-inkMuted max-w-2xl break-words">
+              Local offset, digital &amp; wide-format printing in Mount Vernon, OH. Real people, tactile paper stocks, and reliable local turnaround.
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3 pt-1 max-w-xl">
+            <button type="button" onclick="openQuoteDrawer()" class="flex-1 py-3.5 px-5 rounded-full bg-ink text-white font-semibold fluid-cta-text shadow-md shadow-stone-900/15 hover:bg-stone-800 active:scale-[0.99] transition flex items-center justify-center gap-2 whitespace-nowrap">
+              <span>Request a Quote</span>
+              <svg class="w-4 h-4 text-cmykY shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </button>
+            <a href="tel:7403924327" onclick="showToast('Dialing Good Impressions: 740-392-4327')" class="flex-1 py-3.5 px-5 rounded-full bg-white text-ink border border-stone-300 font-semibold fluid-cta-text hover:bg-stone-50 active:scale-[0.99] transition flex items-center justify-center gap-2 whitespace-nowrap">
+              <svg class="w-4 h-4 text-cmykC shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+              </svg>
+              <span>Call 740-392-4327</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 relative rounded-3xl bg-white border border-stone-200/90 p-4 sm:p-5 shadow-sm overflow-hidden min-w-0">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="w-2.5 h-2.5 rounded-full bg-cmykC shrink-0"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-cmykM shrink-0"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-cmykY border border-stone-300 shrink-0"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-ink shrink-0"></span>
+              <span class="text-[11px] font-mono uppercase tracking-wider text-inkMuted ml-1 truncate">Press Proof • 120# Cotton</span>
+            </div>
+            <span class="text-[11px] font-semibold text-ink bg-paperWarm px-2.5 py-0.5 rounded-full whitespace-nowrap">In-House Press</span>
+          </div>
+
+          <div class="relative h-48 sm:h-56 lg:h-64 rounded-2xl bg-gradient-to-br from-stone-100 via-paperWarm to-stone-200/80 border border-stone-200/70 p-4 flex items-center justify-center overflow-hidden">
+            <div class="absolute right-3 top-3 bottom-3 w-11 sm:w-12 flex flex-col gap-1.5 z-10">
+              <div class="flex-1 rounded-lg bg-cmykC shadow-xs flex items-end p-1">
+                <span class="text-[8px] font-mono font-bold text-white/90">C100</span>
+              </div>
+              <div class="flex-1 rounded-lg bg-cmykM shadow-xs flex items-end p-1">
+                <span class="text-[8px] font-mono font-bold text-white/90">M100</span>
+              </div>
+              <div class="flex-1 rounded-lg bg-cmykY shadow-xs flex items-end p-1">
+                <span class="text-[8px] font-mono font-bold text-ink/80">Y100</span>
+              </div>
+              <div class="flex-1 rounded-lg bg-ink shadow-xs flex items-end p-1">
+                <span class="text-[8px] font-mono font-bold text-white/90">K100</span>
+              </div>
+            </div>
+
+            <div class="w-44 sm:w-52 h-32 bg-stone-50 rounded-xl border border-stone-300/80 shadow-md -rotate-6 -translate-x-6 translate-y-2 p-3 flex flex-col justify-between">
+              <div class="text-[9px] font-mono text-stone-400 uppercase truncate">Linen Uncoated 100lb</div>
+              <div class="h-1.5 w-16 bg-stone-200 rounded-full"></div>
+            </div>
+
+            <div class="absolute w-[68%] max-w-[250px] h-36 bg-white rounded-xl border border-stone-200 shadow-lg rotate-2 -translate-x-5 p-3.5 flex flex-col justify-between">
+              <div class="flex items-center justify-between gap-1">
+                <div class="flex items-center gap-1 shrink-0">
+                  <span class="w-2.5 h-2.5 rounded-xs bg-cmykC inline-block"></span>
+                  <span class="w-2.5 h-2.5 rounded-xs bg-cmykM inline-block"></span>
+                </div>
+                <span class="text-[9px] font-mono text-stone-400 truncate">205 S. MULBERRY</span>
+              </div>
+              <div class="min-w-0">
+                <p class="font-extrabold text-sm sm:text-base text-ink tracking-tight truncate">Good Impressions</p>
+                <p class="text-[11px] text-inkMuted truncate">Crisp Offset &amp; Digital Print</p>
+              </div>
+              <div class="flex items-center justify-between gap-1 pt-1.5 border-t border-stone-100">
+                <span class="text-[10px] font-medium text-inkMuted truncate">Samples</span>
+                <button type="button" onclick="openQuoteDrawer('Full Color Print')" class="text-[10px] font-bold text-cmykM hover:underline whitespace-nowrap shrink-0">Order Sample →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Added Sections from Image (About, Bulk Printing, Services Tabs & Pills) -->
+      <section id="about-overview" class="space-y-6 min-w-0">
+        <!-- About Card -->
+        <div class="rounded-3xl bg-white border border-stone-200/90 p-6 sm:p-8 shadow-2xs grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+          <div class="md:col-span-4 space-y-1">
+            <span class="text-[11px] font-bold uppercase tracking-widest text-cmykC block">About</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-ink leading-tight">
+              Good Impressions,<br />LLC
+            </h2>
+          </div>
+          <div class="md:col-span-8 space-y-3 text-sm sm:text-base text-inkMuted leading-relaxed">
+            <p>
+              Serving Mount Vernon, Knox County, and central Ohio from concept to press check. We guide every job one-on-one—so you skip online trial-and-error and get exact results.
+            </p>
+            <p>
+              Authorized <strong class="font-semibold text-ink">Carlson Craft</strong> dealer for announcements and invitations, backed by competitive estimates and free local delivery.
+            </p>
+          </div>
+        </div>
+
+        <!-- Bulk Printing Card -->
+        <div class="rounded-3xl bg-paperWarm border border-stone-200/90 p-6 sm:p-8 shadow-2xs grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-5 space-y-3">
+            <span class="text-[11px] font-bold uppercase tracking-widest text-cmykC block">Bulk Printing</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-ink">
+              Built for high-volume runs.
+            </h2>
+            <p class="text-sm sm:text-base text-inkMuted leading-relaxed">
+              Multi-drawer feeding and inline finishing for mailers, booklets, forms, and commercial batches.
+            </p>
+            <div class="pt-1">
+              <button type="button" onclick="openQuoteDrawer('Full Color Print')" class="px-5 py-2.5 rounded-full bg-ink text-white text-xs sm:text-sm font-semibold hover:bg-stone-800 transition whitespace-nowrap">
+                Quote a Bulk Run
+              </button>
+            </div>
+          </div>
+          <div class="lg:col-span-7 rounded-2xl bg-white border border-stone-200/80 p-4 sm:p-5 flex items-center justify-center">
+            <img
+              src=".\images\bulk-machine.png"
+              alt="High-capacity bulk production printing press"
+              class="w-full max-h-56 object-contain"
+            />
+          </div>
+        </div>
+
+        <!-- Services Tabbed Pill Catalog -->
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-widest text-cmykM block">Services</span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-ink">
+                Everything in full color.
+              </h2>
+            </div>
+            <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Service Catalog Tabs">
+              <button type="button" role="tab" aria-selected="true" id="catalog-tab-full" onclick="setCatalogTab('full')" class="px-4 py-2 rounded-full bg-ink text-white text-xs font-semibold transition whitespace-nowrap">
+                Full Color
+              </button>
+              <button type="button" role="tab" aria-selected="false" id="catalog-tab-specialty" onclick="setCatalogTab('specialty')" class="px-4 py-2 rounded-full bg-white border border-stone-200 text-ink text-xs font-semibold hover:bg-stone-50 transition whitespace-nowrap">
+                Specialty Ads
+              </button>
+              <button type="button" role="tab" aria-selected="false" id="catalog-tab-finishing" onclick="setCatalogTab('finishing')" class="px-4 py-2 rounded-full bg-white border border-stone-200 text-ink text-xs font-semibold hover:bg-stone-50 transition whitespace-nowrap">
+                Finishing
+              </button>
+            </div>
+          </div>
+
+          <div id="catalog-panel-full" class="rounded-3xl bg-white border border-stone-200/90 p-5 sm:p-7 shadow-2xs space-y-4">
+            <p class="text-xs sm:text-sm text-inkMuted">Large-format banners, posters, and everyday business print.</p>
+            <div class="flex flex-wrap gap-2 text-xs sm:text-sm font-medium text-ink">
+              <span class="px-3.5 py-1.5 rounded-full bg-paperWarm">Copies</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-paperWarm">Transparencies</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-paperWarm">Brochures</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-paperWarm">Business Cards</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-paperWarm">Post Cards</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-paperWarm">Wedding Invitations</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-paperWarm">Manuals</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-paperWarm">Booklets</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-paperWarm">Briefs</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-paperWarm">Bulletins</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-paperWarm">Flyers</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-paperWarm">Carbonless Sets</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-paperWarm">Labels</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-paperWarm">Resumes</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-paperWarm">Announcements</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-paperWarm">Letterhead</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-paperWarm">Envelopes</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-paperWarm">Invoices</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-paperWarm">Statements</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-paperWarm">Purchase Orders</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-paperWarm">Custom Forms</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-paperWarm">Menus</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-paperWarm">Table Tents</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-paperWarm">Tickets</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-paperWarm">Prescription Pads</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-paperWarm">Note Pads</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-paperWarm">Banners</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-paperWarm">Displays</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-paperWarm">Magnets</span>
+            </div>
+          </div>
+
+          <div id="catalog-panel-specialty" class="hidden rounded-3xl bg-white border border-stone-200/90 p-5 sm:p-7 shadow-2xs space-y-4">
+            <p class="text-xs sm:text-sm text-inkMuted">Imprinted promotional items for events, teams, and client gifts.</p>
+            <div class="flex flex-wrap gap-2 text-xs sm:text-sm font-medium text-ink">
+              <span class="px-3.5 py-1.5 rounded-full bg-paperWarm">Pens</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-paperWarm">Mugs</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-paperWarm">Frisbees</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-paperWarm">Clipboards</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-paperWarm">Cup cozies</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-paperWarm">Napkins</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-paperWarm">Golf balls</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-paperWarm">Footballs</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-paperWarm">Golf tees</span>
+            </div>
+          </div>
+
+          <div id="catalog-panel-finishing" class="hidden rounded-3xl bg-white border border-stone-200/90 p-5 sm:p-7 shadow-2xs space-y-4">
+            <p class="text-xs sm:text-sm text-inkMuted">In-house graphic design and bindery services for every run.</p>
+            <div class="flex flex-wrap gap-2 text-xs sm:text-sm font-medium text-ink">
+              <span class="px-3.5 py-1.5 rounded-full bg-paperWarm">Custom graphic design</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-paperWarm">Digital design</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-paperWarm">Spiral &amp; comb binding</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-paperWarm">Scoring &amp; perfing</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-paperWarm">Numbering</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-paperWarm">Trimming</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-paperWarm">Laminating</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-paperWarm">Mounting</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-paperWarm">Punching</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Interactive Service Category Cards -->
+      <section id="services" class="space-y-4 scroll-mt-24 min-w-0">
+        <div class="flex flex-wrap items-end justify-between gap-2">
+          <div class="min-w-0">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-cmykM block">What We Print</span>
+            <h2 class="fluid-section-title font-extrabold tracking-tight text-ink">Print &amp; Design Services</h2>
+          </div>
+          <span class="text-xs sm:text-sm text-inkMuted whitespace-nowrap">Tap for details</span>
+        </div>
+
+        <div class="grid grid-cols-1 min-[340px]:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
+          <button type="button" onclick="openServiceModal('full-color')" class="group text-left rounded-2xl bg-white border border-stone-200/90 p-4 sm:p-5 shadow-2xs hover:border-cmykC hover:shadow-md active:scale-[0.99] transition flex flex-col justify-between min-h-[156px] min-w-0">
+            <div class="w-11 h-11 rounded-xl bg-cmykC/10 text-cmykC flex items-center justify-center mb-4 shrink-0 group-hover:scale-105 transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <h3 class="font-bold text-[15px] sm:text-base text-ink leading-snug break-words">Full Color Print</h3>
+              <p class="text-xs sm:text-sm text-inkMuted mt-1 leading-relaxed break-words">Cards, flyers, brochures, mailers &amp; forms</p>
+            </div>
+          </button>
+
+          <button type="button" onclick="openServiceModal('large-format')" class="group text-left rounded-2xl bg-white border border-stone-200/90 p-4 sm:p-5 shadow-2xs hover:border-cmykM hover:shadow-md active:scale-[0.99] transition flex flex-col justify-between min-h-[156px] min-w-0">
+            <div class="w-11 h-11 rounded-xl bg-cmykM/10 text-cmykM flex items-center justify-center mb-4 shrink-0 group-hover:scale-105 transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <h3 class="font-bold text-[15px] sm:text-base text-ink leading-snug break-words">Large Format &amp; Signs</h3>
+              <p class="text-xs sm:text-sm text-inkMuted mt-1 leading-relaxed break-words">Banners, yard signs, posters &amp; window graphics</p>
+            </div>
+          </button>
+
+          <button id="carlson-craft" type="button" onclick="openServiceModal('invitations')" class="group text-left rounded-2xl bg-white border border-stone-200/90 p-4 sm:p-5 shadow-2xs hover:border-amber-400 hover:shadow-md active:scale-[0.99] transition flex flex-col justify-between min-h-[156px] min-w-0 scroll-mt-24">
+            <div class="w-11 h-11 rounded-xl bg-cmykY/30 text-amber-800 flex items-center justify-center mb-4 shrink-0 group-hover:scale-105 transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <h3 class="font-bold text-[15px] sm:text-base text-ink leading-snug break-words">Invitations &amp; Carlson Craft</h3>
+              <p class="text-xs sm:text-sm text-inkMuted mt-1 leading-relaxed break-words">Weddings, graduations, foil &amp; custom suites</p>
+            </div>
+          </button>
+
+          <button type="button" onclick="openServiceModal('promo-design')" class="group text-left rounded-2xl bg-white border border-stone-200/90 p-4 sm:p-5 shadow-2xs hover:border-ink hover:shadow-md active:scale-[0.99] transition flex flex-col justify-between min-h-[156px] min-w-0">
+            <div class="w-11 h-11 rounded-xl bg-stone-900/10 text-ink flex items-center justify-center mb-4 shrink-0 group-hover:scale-105 transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <h3 class="font-bold text-[15px] sm:text-base text-ink leading-snug break-words">Promo &amp; Graphic Design</h3>
+              <p class="text-xs sm:text-sm text-inkMuted mt-1 leading-relaxed break-words">Branded merch, layout help &amp; bindery finishing</p>
+            </div>
+          </button>
+        </div>
+
+        <!-- Bulk Printing Press Callout -->
+        <div class="rounded-2xl bg-white border border-stone-200/90 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-2xs">
+          <div class="flex items-start sm:items-center gap-3.5 min-w-0">
+            <div class="w-11 h-11 rounded-xl bg-paperWarm border border-stone-200 text-ink flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5 text-cmykC" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-cmykC">Bulk Printing Is Their Thing</span>
+              <h3 class="text-sm sm:text-base font-extrabold text-ink">High-Volume Press &amp; Production Runs</h3>
+              <p class="text-xs sm:text-sm text-inkMuted">Built for multi-thousand-piece mailers, catalogs, forms, and commercial runs.</p>
+            </div>
+          </div>
+          <button type="button" onclick="openQuoteDrawer('Full Color Print')" class="px-4 py-2.5 rounded-full bg-ink text-white text-xs sm:text-sm font-semibold hover:bg-stone-800 transition whitespace-nowrap shrink-0">
+            Quote a Bulk Run →
+          </button>
+        </div>
+      </section>
+
+      <!-- 4. 'Why Local Beats Big-Box' Comparison Section -->
+      <section id="why-local" class="rounded-3xl bg-ink text-white p-5 sm:p-7 lg:p-9 space-y-5 sm:space-y-6 shadow-md scroll-mt-24 min-w-0">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 min-w-0">
+          <div class="space-y-1.5 min-w-0">
+            <div class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-cmykY">
+              <span>The Mount Vernon Advantage</span>
+            </div>
+            <h2 class="fluid-section-title font-extrabold tracking-tight break-words">Why Local Beats Big-Box</h2>
+            <p class="text-xs sm:text-sm text-stone-300 leading-relaxed max-w-2xl break-words">
+              Skip the guesswork of automated online portals and surprise shipping delays.
+            </p>
+          </div>
+          <button type="button" onclick="openQuoteDrawer()" class="self-start md:self-auto px-4 py-2.5 rounded-full bg-white text-ink text-xs sm:text-sm font-bold hover:bg-stone-100 transition whitespace-nowrap">
+            Start a Local Quote →
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-4">
+          <div class="rounded-2xl bg-white/10 p-4 sm:p-5 border border-white/10 space-y-2.5 min-w-0">
+            <div class="flex items-start gap-2.5 min-w-0">
+              <span class="mt-0.5 w-5 h-5 rounded-full bg-cmykC/20 text-cmykC flex items-center justify-center shrink-0 text-xs font-bold">✓</span>
+              <div class="min-w-0">
+                <p class="text-sm sm:text-base font-bold text-white break-words">1-on-1 Consultation &amp; Paper Swatches</p>
+                <p class="text-xs sm:text-sm text-stone-300 mt-1 leading-relaxed break-words">Feel real paper weights in person at our Mulberry St shop before you print.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-2 pl-7 pt-2 border-t border-white/10 text-xs text-stone-400 min-w-0">
+              <span class="text-rose-400 font-bold shrink-0">✕</span>
+              <span class="break-words">Big-Box: Blindly guessing GSM weights on a screen</span>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-white/10 p-4 sm:p-5 border border-white/10 space-y-2.5 min-w-0">
+            <div class="flex items-start gap-2.5 min-w-0">
+              <span class="mt-0.5 w-5 h-5 rounded-full bg-cmykM/20 text-cmykM flex items-center justify-center shrink-0 text-xs font-bold">✓</span>
+              <div class="min-w-0">
+                <p class="text-sm sm:text-base font-bold text-white break-words">Human File Pre-Flight &amp; Color Check</p>
+                <p class="text-xs sm:text-sm text-stone-300 mt-1 leading-relaxed break-words">We catch low-res logos, bleed issues, and typos before ink ever hits paper.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-2 pl-7 pt-2 border-t border-white/10 text-xs text-stone-400 min-w-0">
+              <span class="text-rose-400 font-bold shrink-0">✕</span>
+              <span class="break-words">Big-Box: Automated bots print your mistake as-is</span>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-white/10 p-4 sm:p-5 border border-white/10 space-y-2.5 min-w-0">
+            <div class="flex items-start gap-2.5 min-w-0">
+              <span class="mt-0.5 w-5 h-5 rounded-full bg-cmykY/20 text-cmykY flex items-center justify-center shrink-0 text-xs font-bold">✓</span>
+              <div class="min-w-0">
+                <p class="text-sm sm:text-base font-bold text-white break-words">Same-Town Pickup &amp; Local Accountability</p>
+                <p class="text-xs sm:text-sm text-stone-300 mt-1 leading-relaxed break-words">Zero freight damage and direct phone access to the team running your job.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-2 pl-7 pt-2 border-t border-white/10 text-xs text-stone-400 min-w-0">
+              <span class="text-rose-400 font-bold shrink-0">✕</span>
+              <span class="break-words">Big-Box: Call centers &amp; delayed courier boxes</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Live Location & Hours Card + Contact Additions -->
+      <section id="visit" class="rounded-3xl bg-white border border-stone-200/90 p-5 sm:p-7 lg:p-8 shadow-xs scroll-mt-24 min-w-0 overflow-hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-5 space-y-4 min-w-0">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-inkMuted whitespace-nowrap">Contact Good Impressions, LLC of Mt. Vernon, OH</span>
+              <div id="open-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 max-w-full">
+                <span id="open-status-dot" class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+                <span id="open-status-text" class="truncate">Checking Hours...</span>
+              </div>
+            </div>
+
+            <div class="min-w-0 space-y-1">
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-ink leading-snug tracking-tight">Good Impressions, LLC</h2>
+              <p class="text-sm sm:text-base text-inkMuted">205 South Mulberry Street</p>
+              <p class="text-sm sm:text-base text-inkMuted">Mt. Vernon, OH 43050</p>
+            </div>
+
+            <div class="grid grid-cols-1 min-[340px]:grid-cols-2 gap-2.5 pt-1">
+              <a href="https://maps.google.com/?q=205+South+Mulberry+Street,+Mt.+Vernon,+OH+43050" target="_blank" rel="noopener noreferrer" class="py-3 px-3.5 rounded-xl bg-paperWarm hover:bg-stone-200/70 text-ink font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 whitespace-nowrap transition">
+                <svg class="w-4 h-4 text-cmykM shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                <span>Get Directions</span>
+              </a>
+              <a href="tel:7403924327" onclick="showToast('Calling 740-392-4327...')" class="py-3 px-3.5 rounded-xl bg-ink hover:bg-stone-800 text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 whitespace-nowrap transition">
+                <svg class="w-4 h-4 text-cmykC shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                </svg>
+                <span class="whitespace-nowrap">740-392-4327</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 relative rounded-2xl bg-paperWarm border border-stone-200/90 min-h-[180px] sm:min-h-[210px] overflow-hidden p-4 flex flex-col justify-between gap-3">
+            <svg class="absolute inset-0 w-full h-full opacity-55 pointer-events-none" viewBox="0 0 360 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M0 40H360M0 105H360M95 0V150M235 0V150" stroke="#D6D3CD" stroke-width="10" />
+              <path d="M0 40H360M0 105H360M95 0V150M235 0V150" stroke="#FFFFFF" stroke-width="6" />
+              <text x="108" y="36" fill="#78716C" font-size="9" font-family="Inter, sans-serif" font-weight="600">W HIGH ST</text>
+              <text x="242" y="88" fill="#78716C" font-size="9" font-family="Inter, sans-serif" font-weight="600" transform="rotate(90 242 88)">S MULBERRY ST</text>
+            </svg>
+
+            <div class="relative z-10 self-center my-auto flex flex-col items-center max-w-full px-1">
+              <div class="px-3.5 py-1.5 rounded-full bg-ink text-white fluid-pin-label font-bold shadow-md flex items-center gap-1.5 max-w-full">
+                <span class="w-2 h-2 rounded-full bg-cmykC shrink-0"></span>
+                <span class="truncate">Good Impressions • 205 S Mulberry</span>
+              </div>
+              <div class="w-2.5 h-2.5 bg-ink rotate-45 -mt-1.5 shrink-0"></div>
+            </div>
+
+            <div class="relative z-10 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs font-medium text-inkMuted bg-white/95 backdrop-blur-xs px-3.5 py-2.5 rounded-xl border border-stone-200/80">
+              <span class="whitespace-nowrap">Monday – Friday 8:30 am – 5:00 pm • By appointment</span>
+              <span class="text-ink font-semibold whitespace-nowrap">Sat–Sun: Closed</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4 border-t border-stone-200/80 text-xs sm:text-sm">
+          <div class="rounded-2xl bg-paperWarm p-4 space-y-1">
+            <p class="font-bold text-ink">Direct Contact</p>
+            <p class="text-inkMuted">phone: <a href="tel:7403924327" class="text-ink font-medium hover:underline">740-392-4327</a></p>
+            <p class="text-inkMuted">fax: 740-392-2317</p>
+            <p class="text-inkMuted break-all"><a href="mailto:Ellen@goodimpressionsmtv.com" class="hover:underline">Ellen@goodimpressionsmtv.com</a></p>
+            <p class="text-inkMuted break-all"><a href="mailto:Jarrett@goodimpressionsmtv.com" class="hover:underline">Jarrett@goodimpressionsmtv.com</a></p>
+            <p class="text-inkMuted break-all"><a href="mailto:Mike@goodimpressionsmtv.com" class="hover:underline">Mike@goodimpressionsmtv.com</a></p>
+          </div>
+
+          <div class="rounded-2xl bg-paperWarm p-4 space-y-1">
+            <p class="font-bold text-ink">Business Hours</p>
+            <p class="text-inkMuted">Monday – Friday 8:30 am – 5:00 pm</p>
+            <p class="text-inkMuted">By appointment</p>
+            <p class="font-bold text-ink pt-2">We accept:</p>
+            <p class="text-inkMuted">Good Impressions, LLC accepts Master Card, Visa and Discover</p>
+          </div>
+
+          <div class="rounded-2xl bg-paperWarm p-4 space-y-1">
+            <p class="font-bold text-ink">Affiliations</p>
+            <p class="text-inkMuted">Member of the Chamber of Commerce</p>
+            <p class="text-inkMuted">Heritage Centre Association Member</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="pt-4 pb-6 text-center space-y-2 border-t border-stone-200/80 px-2">
+        <div class="flex justify-center gap-1.5 pt-2">
+          <span class="w-2 h-2 rounded-full bg-cmykC"></span>
+          <span class="w-2 h-2 rounded-full bg-cmykM"></span>
+          <span class="w-2 h-2 rounded-full bg-cmykY border border-stone-300"></span>
+          <span class="w-2 h-2 rounded-full bg-ink"></span>
+        </div>
+        <p class="text-xs sm:text-sm font-bold text-ink">Good Impressions, LLC</p>
+        <p class="text-xs text-inkMuted leading-relaxed">
+          <span class="whitespace-nowrap">205 South Mulberry Street, Mt. Vernon, OH 43050</span>
+          <span class="mx-1">•</span>
+          <span class="whitespace-nowrap">phone: 740-392-4327</span>
+          <span class="mx-1">•</span>
+          <span class="whitespace-nowrap">fax: 740-392-2317</span>
+        </p>
+        <p class="text-xs text-inkMuted">Website Designed and Managed by Goodspell media</p>
+      </footer>
+    </main>
+
+    <!-- OVERLAY 1: SLIDE-OUT NAVIGATION DRAWER -->
+    <div id="nav-backdrop" onclick="toggleNavDrawer(false)" class="fixed inset-0 z-40 bg-stone-950/50 backdrop-blur-xs hidden opacity-0 transition-opacity duration-200"></div>
+    <aside id="nav-drawer" aria-label="Navigation Menu" class="nav-drawer fixed top-0 right-0 bottom-0 z-50 w-[84%] max-w-[360px] bg-paper paper-texture shadow-2xl border-l border-stone-200 flex flex-col justify-between p-5 sm:p-6 overflow-y-auto">
+      <div class="space-y-6">
+        <div class="flex items-center justify-between border-b border-stone-200 pb-4">
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-xs bg-cmykC"></span>
+            <span class="w-3 h-3 rounded-xs bg-cmykM"></span>
+            <span class="font-extrabold text-base text-ink">Menu</span>
+          </div>
+          <button type="button" onclick="toggleNavDrawer(false)" aria-label="Close Menu" class="p-2 rounded-xl bg-white border border-stone-200 text-ink hover:bg-stone-100">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <nav class="flex flex-col space-y-1.5">
+          <a href="#services" onclick="toggleNavDrawer(false)" class="px-3.5 py-3 rounded-xl font-semibold text-[15px] text-ink hover:bg-white transition flex items-center justify-between gap-2">
+            <span class="truncate">Services</span>
+            <span class="text-xs text-inkMuted shrink-0">→</span>
+          </a>
+          <a href="#why-local" onclick="toggleNavDrawer(false)" class="px-3.5 py-3 rounded-xl font-semibold text-[15px] text-ink hover:bg-white transition flex items-center justify-between gap-2">
+            <span class="truncate">Why Local</span>
+            <span class="text-xs text-inkMuted shrink-0">→</span>
+          </a>
+          <a href="#carlson-craft" onclick="toggleNavDrawer(false); setTimeout(() => openServiceModal('invitations'), 250)" class="px-3.5 py-3 rounded-xl font-semibold text-[15px] text-ink hover:bg-white transition flex items-center justify-between gap-2">
+            <span class="truncate">Wedding &amp; Carlson Craft</span>
+            <span class="text-xs text-cmykM font-bold shrink-0">Suite</span>
+          </a>
+          <a href="#visit" onclick="toggleNavDrawer(false)" class="px-3.5 py-3 rounded-xl font-semibold text-[15px] text-ink hover:bg-white transition flex items-center justify-between gap-2">
+            <span class="truncate">Visit &amp; Hours</span>
+            <span class="text-xs text-inkMuted shrink-0">→</span>
+          </a>
+        </nav>
+
+        <div class="pt-2">
+          <button type="button" onclick="toggleNavDrawer(false); openQuoteDrawer()" class="w-full py-3.5 px-5 rounded-full bg-ink text-white font-semibold text-sm shadow-md hover:bg-stone-800 transition whitespace-nowrap">
+            Request a Quote
+          </button>
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-white border border-stone-200 p-4 space-y-1.5 mt-6">
+        <p class="text-xs font-bold text-ink">Good Impressions, LLC</p>
+        <p class="text-xs text-inkMuted">205 South Mulberry Street</p>
+        <p class="text-xs text-inkMuted">Mt. Vernon, OH 43050</p>
+        <p class="text-xs text-inkMuted">Monday – Friday 8:30 am – 5:00 pm • By appointment</p>
+        <a href="tel:7403924327" class="inline-block pt-1 text-xs font-bold text-cmykC whitespace-nowrap">phone: 740-392-4327</a>
+      </div>
+    </aside>
+
+    <!-- OVERLAY 2: SERVICE CATEGORY DETAIL SLIDE-UP SHEET -->
+    <div id="service-modal-backdrop" onclick="closeServiceModal()" class="fixed inset-0 z-40 bg-stone-950/55 backdrop-blur-xs hidden opacity-0 transition-opacity duration-200"></div>
+    <div id="service-modal" role="dialog" aria-modal="true" class="quote-sheet fixed inset-x-0 bottom-0 z-50 mx-auto w-full max-w-[460px] md:max-w-[680px] lg:max-w-[780px] max-h-[88vh] overflow-y-auto bg-paper rounded-t-3xl shadow-2xl border-t border-x border-stone-200 p-5 sm:p-6 lg:p-7">
+      <div class="w-10 h-1.5 rounded-full bg-stone-300 mx-auto mb-5"></div>
+      <div id="service-modal-content"></div>
+    </div>
+
+    <!-- OVERLAY 3: 3-STEP SLIDE-UP 'REQUEST A QUOTE' DRAWER -->
+    <div id="quote-backdrop" onclick="closeQuoteDrawer()" class="fixed inset-0 z-40 bg-stone-950/60 backdrop-blur-xs hidden opacity-0 transition-opacity duration-200"></div>
+    <div id="quote-drawer" role="dialog" aria-modal="true" aria-labelledby="quote-title" class="quote-sheet fixed inset-x-0 bottom-0 z-50 mx-auto w-full max-w-[460px] md:max-w-[680px] lg:max-w-[820px] max-h-[92vh] overflow-y-auto bg-paper rounded-t-3xl shadow-2xl border-t border-x border-stone-200 p-5 sm:p-6 lg:p-7">
+      <div class="w-10 h-1.5 rounded-full bg-stone-300 mx-auto mb-4"></div>
+      <div class="flex items-start justify-between gap-3 pb-3 border-b border-stone-200 min-w-0">
+        <div class="min-w-0">
+          <span id="quote-step-label" class="text-[11px] font-bold uppercase tracking-wider text-cmykM block">Step 1 of 3</span>
+          <h3 id="quote-title" class="text-base sm:text-lg lg:text-xl font-extrabold text-ink break-words">Select Service &amp; Product</h3>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="quote-expand-btn" type="button" onclick="toggleQuoteExtension()" aria-expanded="false" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-stone-200 text-xs font-semibold text-ink hover:bg-stone-100 transition whitespace-nowrap">
+            <span id="quote-expand-label">More Specs</span>
+            <svg id="quote-expand-chevron" class="w-3.5 h-3.5 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <button type="button" onclick="closeQuoteDrawer()" aria-label="Close Quote Drawer" class="p-2 rounded-xl bg-white border border-stone-200 text-ink hover:bg-stone-100 shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="w-full h-1.5 bg-stone-200 rounded-full overflow-hidden my-4 flex">
+        <div id="quote-progress-1" class="w-1/3 bg-cmykC transition-all duration-300"></div>
+        <div id="quote-progress-2" class="w-1/3 bg-transparent transition-all duration-300"></div>
+        <div id="quote-progress-3" class="w-1/3 bg-transparent transition-all duration-300"></div>
+      </div>
+
+      <div id="quote-step-1" class="space-y-4">
+        <div class="space-y-2">
+          <label class="block text-xs font-bold uppercase tracking-wide text-inkMuted">1. Print Category</label>
+          <div class="grid grid-cols-1 min-[340px]:grid-cols-2 md:grid-cols-4 gap-2" id="quote-category-grid">
+            <button type="button" onclick="selectQuoteCategory('Full Color Print')" data-cat="Full Color Print" class="q-cat-btn p-3 rounded-xl border text-left text-xs font-bold transition bg-ink text-white border-ink break-words">
+              Full Color Print
+            </button>
+            <button type="button" onclick="selectQuoteCategory('Large Format & Signs')" data-cat="Large Format & Signs" class="q-cat-btn p-3 rounded-xl border text-left text-xs font-bold transition bg-white text-ink border-stone-200 break-words">
+              Large Format &amp; Signs
+            </button>
+            <button type="button" onclick="selectQuoteCategory('Invitations & Carlson Craft')" data-cat="Invitations & Carlson Craft" class="q-cat-btn p-3 rounded-xl border text-left text-xs font-bold transition bg-white text-ink border-stone-200 break-words">
+              Invitations &amp; Wedding
+            </button>
+            <button type="button" onclick="selectQuoteCategory('Promo & Graphic Design')" data-cat="Promo & Graphic Design" class="q-cat-btn p-3 rounded-xl border text-left text-xs font-bold transition bg-white text-ink border-stone-200 break-words">
+              Promo &amp; Design
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <div class="space-y-1.5">
+            <label for="quote-product-select" class="block text-xs font-bold uppercase tracking-wide text-inkMuted">2. Specific Item</label>
+            <select id="quote-product-select" class="w-full rounded-xl bg-white border border-stone-300 px-3.5 py-3 text-sm font-medium text-ink focus:outline-none focus:border-cmykC"></select>
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="quote-notes" class="block text-xs font-bold uppercase tracking-wide text-inkMuted">Project Notes (Optional)</label>
+            <textarea id="quote-notes" rows="2" placeholder="Size, single/double-sided, folding, or special requests..." class="w-full rounded-xl bg-white border border-stone-300 px-3.5 py-2.5 text-sm text-ink placeholder:text-stone-400 focus:outline-none focus:border-cmykC"></textarea>
+          </div>
+        </div>
+
+        <div id="quote-extension-panel" class="hidden rounded-2xl bg-white border border-stone-200 p-4 space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-xs font-bold uppercase tracking-wider text-ink">Extended Press &amp; Bindery Options</p>
+            <span class="text-[11px] font-semibold text-cmykC">Optional</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label for="quote-sides" class="block text-[11px] font-bold text-inkMuted mb-1">Sides</label>
+              <select id="quote-sides" class="w-full rounded-xl bg-paper border border-stone-300 px-3 py-2 text-xs font-medium text-ink">
+                <option value="Single-Sided (4/0)">Single-Sided (4/0)</option>
+                <option value="Double-Sided (4/4)" selected>Double-Sided (4/4)</option>
+              </select>
+            </div>
+            <div>
+              <label for="quote-finishing" class="block text-[11px] font-bold text-inkMuted mb-1">Finishing</label>
+              <select id="quote-finishing" class="w-full rounded-xl bg-paper border border-stone-300 px-3 py-2 text-xs font-medium text-ink">
+                <option value="Standard Trim">Standard Trim</option>
+                <option value="Matte / Gloss Lamination">Matte / Gloss Lamination</option>
+                <option value="Round Corners">Round Corners</option>
+                <option value="Tri-Fold / Score">Tri-Fold / Score</option>
+              </select>
+            </div>
+            <div>
+              <label for="quote-fulfillment" class="block text-[11px] font-bold text-inkMuted mb-1">Fulfillment</label>
+              <select id="quote-fulfillment" class="w-full rounded-xl bg-paper border border-stone-300 px-3 py-2 text-xs font-medium text-ink">
+                <option value="Local Pickup (Mulberry St)">Local Pickup (Mulberry St)</option>
+                <option value="Local Delivery (Knox County)">Local Delivery (Knox County)</option>
+                <option value="Shipping">Shipping</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" onclick="goToQuoteStep(2)" class="w-full py-3.5 rounded-full bg-ink text-white font-semibold text-sm shadow-md hover:bg-stone-800 transition">
+          Next: Quantity &amp; Stock →
+        </button>
+      </div>
+
+      <div id="quote-step-2" class="space-y-4 hidden">
+        <div class="space-y-2">
+          <label class="block text-xs font-bold uppercase tracking-wide text-inkMuted">Estimated Quantity</label>
+          <div class="grid grid-cols-2 min-[340px]:grid-cols-4 gap-2">
+            <button type="button" onclick="selectQty('100')" data-qty="100" class="q-qty-btn py-2.5 px-2 rounded-xl border text-xs font-bold bg-white text-ink border-stone-200 whitespace-nowrap">100</button>
+            <button type="button" onclick="selectQty('250')" data-qty="250" class="q-qty-btn py-2.5 px-2 rounded-xl border text-xs font-bold bg-ink text-white border-ink whitespace-nowrap">250</button>
+            <button type="button" onclick="selectQty('500')" data-qty="500" class="q-qty-btn py-2.5 px-2 rounded-xl border text-xs font-bold bg-white text-ink border-stone-200 whitespace-nowrap">500</button>
+            <button type="button" onclick="selectQty('1,000+')" data-qty="1,000+" class="q-qty-btn py-2.5 px-2 rounded-xl border text-xs font-bold bg-white text-ink border-stone-200 whitespace-nowrap">1,000+</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <div class="space-y-1.5">
+            <label for="quote-stock" class="block text-xs font-bold uppercase tracking-wide text-inkMuted">Paper Stock / Material Preference</label>
+            <select id="quote-stock" class="w-full rounded-xl bg-white border border-stone-300 px-3.5 py-3 text-sm font-medium text-ink focus:outline-none focus:border-cmykM">
+              <option value="Not sure — recommend best stock">Not sure — let Good Impressions recommend</option>
+              <option value="100# Gloss Cover / Silk Cardstock">100# Gloss Cover / Silk Cardstock</option>
+              <option value="120# Uncoated Cotton / Linen">120# Uncoated Cotton / Linen</option>
+              <option value="80# Text (Flyers / Brochures)">80# Text (Flyers / Brochures)</option>
+              <option value="Outdoor Vinyl / Coroplast Yard Sign">Outdoor Vinyl / Coroplast Yard Sign</option>
+            </select>
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="quote-date" class="block text-xs font-bold uppercase tracking-wide text-inkMuted">Target Pickup / Event Date</label>
+            <input type="date" id="quote-date" class="w-full rounded-xl bg-white border border-stone-300 px-3.5 py-2.5 text-sm font-medium text-ink focus:outline-none focus:border-cmykM" />
+          </div>
+        </div>
+
+        <div class="flex gap-2.5 pt-1">
+          <button type="button" onclick="goToQuoteStep(1)" class="w-1/3 py-3.5 rounded-full bg-white border border-stone-300 text-ink font-semibold text-xs sm:text-sm whitespace-nowrap">
+            ← Back
+          </button>
+          <button type="button" onclick="goToQuoteStep(3)" class="w-2/3 py-3.5 rounded-full bg-ink text-white font-semibold text-xs sm:text-sm shadow-md whitespace-nowrap">
+            Next: Artwork &amp; Info →
+          </button>
+        </div>
+      </div>
+
+      <form id="quote-step-3" onsubmit="submitQuoteForm(event)" class="space-y-4 hidden">
+        <div class="space-y-2">
+          <label class="block text-xs font-bold uppercase tracking-wide text-inkMuted">Artwork Status</label>
+          <div class="grid grid-cols-1 min-[340px]:grid-cols-2 gap-2">
+            <button type="button" onclick="selectArtworkMode('Print-Ready File')" id="art-ready-btn" class="p-3 rounded-xl border border-ink bg-ink text-white text-left transition min-w-0">
+              <span class="block text-xs font-bold">Print-Ready File</span>
+              <span class="block text-[10px] opacity-80 mt-0.5">I have a PDF / design</span>
+            </button>
+            <button type="button" onclick="selectArtworkMode('Need Design Help')" id="art-help-btn" class="p-3 rounded-xl border border-stone-200 bg-white text-ink text-left transition min-w-0">
+              <span class="block text-xs font-bold">Need Design Help</span>
+              <span class="block text-[10px] text-inkMuted mt-0.5">In-house layout support</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="file-upload-box" class="rounded-xl border border-dashed border-stone-300 bg-white p-3 flex items-center justify-between gap-2 min-w-0">
+          <div class="flex items-center gap-2.5 min-w-0 flex-1">
+            <div class="w-8 h-8 rounded-lg bg-cmykC/10 text-cmykC flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13" />
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <p id="mock-file-name" class="text-xs font-semibold text-ink truncate">Attach artwork (optional)</p>
+              <p class="text-[10px] text-inkMuted truncate">PDF, AI, EPS, or High-Res PNG</p>
+            </div>
+          </div>
+          <label class="px-3 py-1.5 rounded-lg bg-paperWarm text-ink text-xs font-bold cursor-pointer hover:bg-stone-200 transition shrink-0 whitespace-nowrap">
+            Browse
+            <input type="file" class="hidden" onchange="handleMockFile(this)" />
+          </label>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+          <div>
+            <label for="quote-name" class="block text-xs font-bold text-inkMuted mb-1">Your Name *</label>
+            <input type="text" id="quote-name" required placeholder="e.g., Sarah Miller" class="w-full rounded-xl bg-white border border-stone-300 px-3.5 py-2.5 text-sm text-ink focus:outline-none focus:border-cmykC" />
+          </div>
+          <div>
+            <label for="quote-phone" class="block text-xs font-bold text-inkMuted mb-1">Phone *</label>
+            <input type="tel" id="quote-phone" required placeholder="740-555-0192" class="w-full rounded-xl bg-white border border-stone-300 px-3.5 py-2.5 text-sm text-ink focus:outline-none focus:border-cmykC" />
+          </div>
+          <div>
+            <label for="quote-email" class="block text-xs font-bold text-inkMuted mb-1">Email *</label>
+            <input type="email" id="quote-email" required placeholder="you@company.com" class="w-full rounded-xl bg-white border border-stone-300 px-3.5 py-2.5 text-sm text-ink focus:outline-none focus:border-cmykC" />
+          </div>
+        </div>
+
+        <div class="flex gap-2.5 pt-1">
+          <button type="button" onclick="goToQuoteStep(2)" class="w-1/3 py-3.5 rounded-full bg-white border border-stone-300 text-ink font-semibold text-xs sm:text-sm whitespace-nowrap">
+            ← Back
+          </button>
+          <button type="submit" class="w-2/3 py-3.5 rounded-full bg-ink text-white font-semibold text-xs sm:text-sm shadow-md hover:bg-stone-800 transition whitespace-nowrap">
+            Submit Quote
+          </button>
+        </div>
+      </form>
+
+      <div id="quote-confirmation" class="space-y-4 hidden py-2">
+        <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 flex items-start gap-3 min-w-0">
+          <div class="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0 font-bold">✓</div>
+          <div class="min-w-0">
+            <h4 class="font-extrabold text-sm text-emerald-950">Quote Request Received!</h4>
+            <p class="text-xs text-emerald-800 mt-0.5 leading-relaxed break-words">
+              Our Mount Vernon press team reviews every request personally and will reach out within 1 business day.
+            </p>
+          </div>
+        </div>
+
+        <div id="quote-summary-card" class="rounded-2xl bg-white border border-stone-200 p-4 space-y-2 text-xs min-w-0"></div>
+
+        <div class="grid grid-cols-1 min-[340px]:grid-cols-2 gap-2.5">
+          <button type="button" onclick="resetQuoteFlow()" class="py-3 px-3 rounded-full bg-paperWarm text-ink font-semibold text-xs whitespace-nowrap">
+            Start Another Quote
+          </button>
+          <button type="button" onclick="closeQuoteDrawer()" class="py-3 px-3 rounded-full bg-ink text-white font-semibold text-xs whitespace-nowrap">
+            Done
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast-pill" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 max-w-[90vw] px-4 py-2.5 rounded-full bg-ink text-white text-xs font-semibold shadow-xl opacity-0 pointer-events-none transition-opacity duration-200 text-center truncate">
+      Notification
+    </div>
+  </div>
+
+  <script>
+    const SERVICE_DATA = {
+      'full-color': {
+        category: 'Full Color Print',
+        badge: 'Offset & Digital Press',
+        badgeColor: 'bg-cmykC/15 text-sky-900',
+        description: 'Vibrant CMYK reproduction on premium coated, uncoated, and textured stocks—printed right here in Mount Vernon.',
+        items: [
+          'Business Cards & Appointment Cards',
+          'Tri-Fold Brochures, Rack Cards & Sell Sheets',
+          'Postcards, Direct Mailers & Newsletters',
+          'NCR Carbonless Forms, Envelopes & Letterhead',
+          'Booklets, Programs & Event Menus'
+        ]
+      },
+      'large-format': {
+        category: 'Large Format & Signs',
+        badge: 'Indoor & Outdoor Durability',
+        badgeColor: 'bg-cmykM/15 text-pink-900',
+        description: 'High-impact wide-format printing built for storefronts, job sites, community events, and trade shows.',
+        items: [
+          'Heavy-Duty Vinyl Banners with Grommets',
+          'Coroplast Yard Signs & Real Estate Frames',
+          'Foam-Core Mounted Posters & Easel Displays',
+          'Window Clings, Decals & A-Frame Sidewalk Signs',
+          'Retractable Banner Stands'
+        ]
+      },
+      'invitations': {
+        category: 'Invitations & Carlson Craft',
+        badge: 'Authorized Carlson Craft Dealer',
+        badgeColor: 'bg-cmykY/40 text-amber-950',
+        description: 'Browse physical sample books at our Mulberry St shop for weddings, graduations, and milestone celebrations.',
+        items: [
+          'Carlson Craft Wedding Suites & Save-the-Dates',
+          'Foil Stamping, Embossing & Thermography',
+          'Graduation Announcements & Open House Cards',
+          'Custom RSVP Envelopes, Programs & Thank You Notes',
+          'Holiday Greeting Cards & Personal Stationery'
+        ]
+      },
+      'promo-design': {
+        category: 'Promo & Graphic Design',
+        badge: 'Concept to Finished Piece',
+        badgeColor: 'bg-stone-200 text-ink',
+        description: 'Need a fresh layout or branded merchandise for your business or school? Our in-house team handles the details.',
+        items: [
+          'In-House Graphic Design & Logo Cleanup',
+          'Custom Branded Pens, Mugs & Tote Bags',
+          'Bindery: Folding, Scoring, Perforating & Lamination',
+          'Coil & Saddle-Stitch Booklet Binding',
+          'Variable Data Mailing & Addressing'
+        ]
+      }
+    };
+
+    const PRODUCTS_BY_CATEGORY = {
+      'Full Color Print': ['Business Cards', 'Brochures / Flyers', 'Postcards / Mailers', 'NCR Forms / Envelopes', 'Booklets / Programs'],
+      'Large Format & Signs': ['Vinyl Banner', 'Coroplast Yard Signs', 'Mounted Poster', 'Window Decal / Cling', 'Retractable Banner Stand'],
+      'Invitations & Carlson Craft': ['Wedding Invitation Suite', 'Save-the-Date Cards', 'Graduation Announcements', 'Holiday / Greeting Cards'],
+      'Promo & Graphic Design': ['Graphic Design / Layout Help', 'Branded Promo Merchandise', 'Bindery & Finishing Services']
+    };
+
+    let quoteState = {
+      category: 'Full Color Print',
+      product: 'Business Cards',
+      quantity: '250',
+      artworkMode: 'Print-Ready File',
+      fileName: '',
+      expanded: false
+    };
+
+    function setCatalogTab(tab) {
+      const tabs = ['full', 'specialty', 'finishing'];
+      tabs.forEach(key => {
+        const panel = document.getElementById(`catalog-panel-${key}`);
+        const btn = document.getElementById(`catalog-tab-${key}`);
+        const active = key === tab;
+        panel.classList.toggle('hidden', !active);
+        btn.setAttribute('aria-selected', String(active));
+        btn.className = active
+          ? 'px-4 py-2 rounded-full bg-ink text-white text-xs font-semibold transition whitespace-nowrap'
+          : 'px-4 py-2 rounded-full bg-white border border-stone-200 text-ink text-xs font-semibold hover:bg-stone-50 transition whitespace-nowrap';
+      });
+    }
+
+    function updateShopHoursStatus() {
+      const badge = document.getElementById('open-status-badge');
+      const dot = document.getElementById('open-status-dot');
+      const text = document.getElementById('open-status-text');
+
+      const now = new Date();
+      const etDate = new Date(now.toLocaleString('en-US', { timeZone: 'America/New_York' }));
+      const day = etDate.getDay();
+      const minutes = etDate.getHours() * 60 + etDate.getMinutes();
+
+      const openMinutes = 8 * 60 + 30;
+      const closeMinutes = 17 * 60;
+      const isWeekday = day >= 1 && day <= 5;
+      const isOpen = isWeekday && minutes >= openMinutes && minutes < closeMinutes;
+
+      if (isOpen) {
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 max-w-full';
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0';
+        text.textContent = 'Open Until 5:00 PM';
+      } else {
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-stone-100 text-stone-700 border border-stone-200 max-w-full';
+        dot.className = 'w-2 h-2 rounded-full bg-stone-400 shrink-0';
+        text.textContent = isWeekday && minutes < openMinutes ? 'Opens at 8:30 AM' : 'Closed • Opens Mon 8:30 AM';
+      }
+    }
+
+    function toggleNavDrawer(open) {
+      const backdrop = document.getElementById('nav-backdrop');
+      const drawer = document.getElementById('nav-drawer');
+      if (open) {
+        backdrop.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          backdrop.classList.remove('opacity-0');
+          drawer.classList.add('is-open');
+        });
+      } else {
+        backdrop.classList.add('opacity-0');
+        drawer.classList.remove('is-open');
+        setTimeout(() => backdrop.classList.add('hidden'), 250);
+      }
+    }
+
+    function openServiceModal(key) {
+      const data = SERVICE_DATA[key];
+      if (!data) return;
+
+      const container = document.getElementById('service-modal-content');
+      container.innerHTML = `
+        <div class="space-y-4 min-w-0">
+          <div class="flex items-start justify-between gap-2 min-w-0">
+            <div class="min-w-0">
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold ${data.badgeColor}">${data.badge}</span>
+              <h3 class="text-lg sm:text-xl font-extrabold text-ink mt-1.5 break-words">${data.category}</h3>
+            </div>
+            <button type="button" onclick="closeServiceModal()" aria-label="Close Service Details" class="p-2 rounded-xl bg-white border border-stone-200 text-ink shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+          <p class="text-xs sm:text-sm text-inkMuted leading-relaxed break-words">${data.description}</p>
+          <div class="rounded-2xl bg-white border border-stone-200/90 p-4 space-y-2">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-inkMuted">Popular Options</p>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${data.items.map(item => `
+                <li class="flex items-start gap-2 text-xs sm:text-sm font-medium text-ink min-w-0">
+                  <span class="w-1.5 h-1.5 rounded-full bg-cmykC shrink-0 mt-1.5"></span>
+                  <span class="break-words">${item}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+          <button type="button" onclick="closeServiceModal(); openQuoteDrawer('${data.category}')" class="w-full py-3.5 rounded-full bg-ink text-white font-semibold text-sm shadow-md hover:bg-stone-800 transition whitespace-nowrap">
+            Quote This Service →
+          </button>
+        </div>
+      `;
+
+      const backdrop = document.getElementById('service-modal-backdrop');
+      const modal = document.getElementById('service-modal');
+      backdrop.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        backdrop.classList.remove('opacity-0');
+        modal.classList.add('is-open');
+      });
+    }
+
+    function closeServiceModal() {
+      const backdrop = document.getElementById('service-modal-backdrop');
+      const modal = document.getElementById('service-modal');
+      backdrop.classList.add('opacity-0');
+      modal.classList.remove('is-open');
+      setTimeout(() => backdrop.classList.add('hidden'), 250);
+    }
+
+    function openQuoteDrawer(prefillCategory) {
+      resetQuoteFlow();
+      if (prefillCategory) {
+        selectQuoteCategory(prefillCategory);
+      }
+      const backdrop = document.getElementById('quote-backdrop');
+      const drawer = document.getElementById('quote-drawer');
+      backdrop.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        backdrop.classList.remove('opacity-0');
+        drawer.classList.add('is-open');
+      });
+    }
+
+    function closeQuoteDrawer() {
+      const backdrop = document.getElementById('quote-backdrop');
+      const drawer = document.getElementById('quote-drawer');
+      backdrop.classList.add('opacity-0');
+      drawer.classList.remove('is-open');
+      setTimeout(() => backdrop.classList.add('hidden'), 250);
+    }
+
+    function toggleQuoteExtension(forceState) {
+      const panel = document.getElementById('quote-extension-panel');
+      const btn = document.getElementById('quote-expand-btn');
+      const label = document.getElementById('quote-expand-label');
+      const chevron = document.getElementById('quote-expand-chevron');
+
+      quoteState.expanded = typeof forceState === 'boolean' ? forceState : !quoteState.expanded;
+      panel.classList.toggle('hidden', !quoteState.expanded);
+      btn.setAttribute('aria-expanded', String(quoteState.expanded));
+      label.textContent = quoteState.expanded ? 'Less Specs' : 'More Specs';
+      chevron.classList.toggle('rotate-180', quoteState.expanded);
+    }
+
+    function selectQuoteCategory(cat) {
+      quoteState.category = cat;
+      document.querySelectorAll('.q-cat-btn').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.className = 'q-cat-btn p-3 rounded-xl border text-left text-xs font-bold transition bg-ink text-white border-ink break-words';
+        } else {
+          btn.className = 'q-cat-btn p-3 rounded-xl border text-left text-xs font-bold transition bg-white text-ink border-stone-200 hover:border-stone-400 break-words';
+        }
+      });
+
+      const select = document.getElementById('quote-product-select');
+      const options = PRODUCTS_BY_CATEGORY[cat] || PRODUCTS_BY_CATEGORY['Full Color Print'];
+      select.innerHTML = options.map(opt => `<option value="${opt}">${opt}</option>`).join('');
+      quoteState.product = options[0];
+    }
+
+    function selectQty(qty) {
+      quoteState.quantity = qty;
+      document.querySelectorAll('.q-qty-btn').forEach(btn => {
+        if (btn.dataset.qty === qty) {
+          btn.className = 'q-qty-btn py-2.5 px-2 rounded-xl border text-xs font-bold bg-ink text-white border-ink whitespace-nowrap';
+        } else {
+          btn.className = 'q-qty-btn py-2.5 px-2 rounded-xl border text-xs font-bold bg-white text-ink border-stone-200 whitespace-nowrap';
+        }
+      });
+    }
+
+    function selectArtworkMode(mode) {
+      quoteState.artworkMode = mode;
+      const readyBtn = document.getElementById('art-ready-btn');
+      const helpBtn = document.getElementById('art-help-btn');
+      if (mode === 'Print-Ready File') {
+        readyBtn.className = 'p-3 rounded-xl border border-ink bg-ink text-white text-left transition min-w-0';
+        helpBtn.className = 'p-3 rounded-xl border border-stone-200 bg-white text-ink text-left transition min-w-0';
+      } else {
+        helpBtn.className = 'p-3 rounded-xl border border-cmykM bg-cmykM text-white text-left transition min-w-0';
+        readyBtn.className = 'p-3 rounded-xl border border-stone-200 bg-white text-ink text-left transition min-w-0';
+      }
+    }
+
+    function handleMockFile(input) {
+      if (input.files && input.files[0]) {
+        quoteState.fileName = input.files[0].name;
+        document.getElementById('mock-file-name').textContent = input.files[0].name;
+      }
+    }
+
+    function goToQuoteStep(step) {
+      document.getElementById('quote-step-1').classList.add('hidden');
+      document.getElementById('quote-step-2').classList.add('hidden');
+      document.getElementById('quote-step-3').classList.add('hidden');
+      document.getElementById('quote-confirmation').classList.add('hidden');
+
+      const label = document.getElementById('quote-step-label');
+      const title = document.getElementById('quote-title');
+      const p2 = document.getElementById('quote-progress-2');
+      const p3 = document.getElementById('quote-progress-3');
+
+      if (step === 1) {
+        document.getElementById('quote-step-1').classList.remove('hidden');
+        label.textContent = 'Step 1 of 3';
+        title.textContent = 'Select Service & Product';
+        p2.className = 'w-1/3 bg-transparent transition-all duration-300';
+        p3.className = 'w-1/3 bg-transparent transition-all duration-300';
+      } else if (step === 2) {
+        quoteState.product = document.getElementById('quote-product-select').value;
+        document.getElementById('quote-step-2').classList.remove('hidden');
+        label.textContent = 'Step 2 of 3';
+        title.textContent = 'Quantity, Stock & Timing';
+        p2.className = 'w-1/3 bg-cmykM transition-all duration-300';
+        p3.className = 'w-1/3 bg-transparent transition-all duration-300';
+      } else if (step === 3) {
+        document.getElementById('quote-step-3').classList.remove('hidden');
+        label.textContent = 'Step 3 of 3';
+        title.textContent = 'Artwork & Contact Info';
+        p2.className = 'w-1/3 bg-cmykM transition-all duration-300';
+        p3.className = 'w-1/3 bg-cmykY transition-all duration-300';
+      }
+    }
+
+    function submitQuoteForm(e) {
+      e.preventDefault();
+      const name = document.getElementById('quote-name').value.trim();
+      const phone = document.getElementById('quote-phone').value.trim();
+      const email = document.getElementById('quote-email').value.trim();
+      const stock = document.getElementById('quote-stock').value;
+      const dateVal = document.getElementById('quote-date').value || 'Flexible / Standard Turnaround';
+      const sides = document.getElementById('quote-sides').value;
+      const finishing = document.getElementById('quote-finishing').value;
+      const fulfillment = document.getElementById('quote-fulfillment').value;
+
+      document.getElementById('quote-step-3').classList.add('hidden');
+      document.getElementById('quote-confirmation').classList.remove('hidden');
+      document.getElementById('quote-step-label').textContent = 'Confirmed • Ref #GI-' + Math.floor(1000 + Math.random() * 9000);
+      document.getElementById('quote-title').textContent = 'Summary for ' + name;
+
+      document.getElementById('quote-summary-card').innerHTML = `
+        <div class="flex flex-wrap justify-between gap-1 py-1.5 border-b border-stone-100">
+          <span class="text-inkMuted">Service:</span>
+          <span class="font-bold text-ink text-right break-words">${quoteState.category} — ${quoteState.product}</span>
+        </div>
+        <div class="flex flex-wrap justify-between gap-1 py-1.5 border-b border-stone-100">
+          <span class="text-inkMuted">Quantity:</span>
+          <span class="font-bold text-ink whitespace-nowrap">${quoteState.quantity} pcs</span>
+        </div>
+        <div class="flex flex-wrap justify-between gap-1 py-1.5 border-b border-stone-100">
+          <span class="text-inkMuted">Stock:</span>
+          <span class="font-semibold text-ink text-right break-words">${stock}</span>
+        </div>
+        <div class="flex flex-wrap justify-between gap-1 py-1.5 border-b border-stone-100">
+          <span class="text-inkMuted">Specs:</span>
+          <span class="font-semibold text-ink text-right break-words">${sides} • ${finishing} • ${fulfillment}</span>
+        </div>
+        <div class="flex flex-wrap justify-between gap-1 py-1.5 border-b border-stone-100">
+          <span class="text-inkMuted">Target Date:</span>
+          <span class="font-semibold text-ink whitespace-nowrap">${dateVal}</span>
+        </div>
+        <div class="flex flex-wrap justify-between gap-1 py-1.5 border-b border-stone-100">
+          <span class="text-inkMuted">Artwork:</span>
+          <span class="font-semibold text-ink text-right break-words">${quoteState.artworkMode}${quoteState.fileName ? ' (' + quoteState.fileName + ')' : ''}</span>
+        </div>
+        <div class="flex flex-wrap justify-between gap-1 pt-1.5">
+          <span class="text-inkMuted">Contact:</span>
+          <span class="font-semibold text-ink text-right break-all">${phone} • ${email}</span>
+        </div>
+      `;
+    }
+
+    function resetQuoteFlow() {
+      selectQuoteCategory('Full Color Print');
+      selectQty('250');
+      selectArtworkMode('Print-Ready File');
+      toggleQuoteExtension(false);
+      goToQuoteStep(1);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast-pill');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      setTimeout(() => toast.classList.add('opacity-0'), 2400);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateShopHoursStatus();
+      selectQuoteCategory('Full Color Print');
+    });
+  </script>
+</body>
+</html>
